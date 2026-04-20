@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AcadémiaExpert — Accompagnement Académique & Scientifique</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --navy-mid: #1A2F45;
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --cream: #F7F3EC;
+    --cream-dark: #EDE7D9;
+    --text: #1A1A1A;
+    --text-muted: #5A5A5A;
+    --white: #FFFFFF;
+    --border: rgba(201,168,76,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    color: var(--text);
+    background: var(--cream);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13,27,42,0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 0 2rem;
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-logo span { color: var(--white); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 2rem 4rem;
+  }
+
+  .hero-bg-lines {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image:
+      linear-gradient(90deg, var(--gold) 1px, transparent 1px),
+      linear-gradient(0deg, var(--gold) 1px, transparent 1px);
+    background-size: 80px 80px;
+    pointer-events: none;
+  }
+
+  .hero-circle {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.12);
+    right: -200px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .hero-circle-inner {
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.18);
+    right: -75px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .hero-content {
+    max-width: 780px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 2rem;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 400;
+    color: var(--white);
+    line-height: 1.12;
+    margin-bottom: 1.75rem;
+    letter-spacing: -0.01em;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 580px;
+    line-height: 1.75;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    padding: 0.85rem 2.25rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: rgba(255,255,255,0.8);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 0.85rem 2.25rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--navy-mid);
+    border-top: 1px solid rgba(201,168,76,0.15);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    padding: 2.5rem 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .stat-item {
+    flex: 1;
+    max-width: 220px;
+    text-align: center;
+    padding: 0 2rem;
+    position: relative;
+  }
+
+  .stat-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0; top: 20%; bottom: 20%;
+    width: 1px;
+    background: rgba(201,168,76,0.2);
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    font-weight: 400;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 4rem;
+  }
+
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-eyebrow::before,
+  .section-eyebrow::after {
+    content: '';
+    display: block;
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 400;
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    font-weight: 300;
+  }
+
+  /* ── SERVICES SECTION ── */
+  #services {
+    padding: 7rem 2rem;
+    background: var(--cream);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 1.5px;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .service-card {
+    background: var(--cream);
+    padding: 2.75rem 2.5rem;
+    position: relative;
+    transition: background 0.3s;
+  }
+
+  .service-card:hover { background: var(--white); }
+
+  .service-card:hover .service-icon { color: var(--gold); }
+
+  .service-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 600;
+    color: rgba(13,27,42,0.06);
+    position: absolute;
+    top: 1.25rem;
+    right: 1.75rem;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .service-icon {
+    font-size: 1.6rem;
+    margin-bottom: 1.25rem;
+    display: block;
+    color: var(--navy-mid);
+    transition: color 0.3s;
+  }
+
+  .service-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 1.25rem;
+    line-height: 1.3;
+  }
+
+  .service-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .service-items li {
+    font-size: 0.925rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding-left: 0;
+  }
+
+  .service-items li::before {
+    content: '—';
+    color: var(--gold);
+    font-weight: 500;
+    flex-shrink: 0;
+    line-height: 1.7;
+    font-size: 0.75rem;
+  }
+
+  /* ── EXPERTS SECTION ── */
+  #experts {
+    padding: 7rem 2rem;
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+
+  #experts .section-title { color: var(--white); }
+  #experts .section-desc { color: rgba(255,255,255,0.55); }
+
+  .experts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .expert-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2.25rem 2rem;
+    text-align: center;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .expert-card:hover {
+    background: rgba(201,168,76,0.08);
+    border-color: rgba(201,168,76,0.5);
+  }
+
+  .expert-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    border: 2px solid rgba(201,168,76,0.35);
+    margin: 0 auto 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  .expert-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 0.35rem;
+  }
+
+  .expert-role {
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+
+  .expert-desc {
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── TESTIMONIALS ── */
+  #temoignages {
+    padding: 7rem 2rem;
+    background: var(--cream-dark);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .testimonial-card {
+    background: var(--white);
+    padding: 2.5rem 2.25rem;
+    position: relative;
+    border-left: 3px solid var(--gold);
+  }
+
+  .testimonial-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: var(--gold);
+    line-height: 0.5;
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+
+  .testimonial-text {
+    font-size: 0.975rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 1.75rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+
+  .testimonial-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--cream-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--navy);
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .testimonial-info .name {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--navy);
+  }
+
+  .testimonial-info .role {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 7rem 2rem;
+    background: var(--navy);
+  }
+
+  .contact-wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  #contact .section-title { color: var(--white); }
+  #contact .section-desc { color: rgba(255,255,255,0.55); margin-bottom: 3.5rem; }
+
+  .contact-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    text-align: left;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+  .form-group.full { grid-column: 1 / -1; }
+
+  .form-group label {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    font-weight: 500;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--white);
+    padding: 0.85rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.2s;
+    border-radius: 0;
+    -webkit-appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .form-group select option { background: var(--navy-mid); }
+  .form-group textarea { resize: vertical; min-height: 130px; }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: rgba(255,255,255,0.25);
+  }
+
+  .form-submit {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-top: 0.75rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #070F17;
+    padding: 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.12);
+  }
+
+  footer p {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.05em;
+  }
+
+  footer strong { color: var(--gold); font-weight: 500; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-eyebrow { animation: fadeUp 0.6s ease both 0.1s; }
+  .hero h1 { animation: fadeUp 0.7s ease both 0.25s; }
+  .hero-sub { animation: fadeUp 0.7s ease both 0.4s; }
+  .hero-buttons { animation: fadeUp 0.7s ease both 0.55s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .stats-strip { flex-wrap: wrap; gap: 1.5rem; }
+    .stat-item::after { display: none; }
+    .contact-form { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: 1; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Académia<span>Expert</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#experts">Nos Experts</a></li>
+    <li><a href="#temoignages">Témoignages</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-circle-inner"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Accompagnement académique & scientifique</div>
+    <h1>L'excellence<br>au service de votre <em>réussite</em></h1>
+    <p class="hero-sub">Nous accompagnons étudiants, doctorants et chercheurs dans toutes les étapes de leur parcours académique — de la problématique à la publication.</p>
+    <div class="hero-buttons">
+      <a href="#services" class="btn-primary">Découvrir nos services</a>
+      <a href="#experts" class="btn-ghost">Nos experts</a>
+      <a href="#temoignages" class="btn-ghost">Témoignages</a>
+      <a href="#contact" class="btn-ghost">Nous contacter</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <span class="stat-number">500+</span>
+    <span class="stat-label">Projets accompagnés</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">4</span>
+    <span class="stat-label">Langues de travail</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">98%</span>
+    <span class="stat-label">Satisfaction client</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">6</span>
+    <span class="stat-label">Domaines d'expertise</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <div class="section-eyebrow">Ce que nous faisons</div>
+    <h2 class="section-title">Nos Services</h2>
+    <p class="section-desc">Une offre complète pour accompagner chaque étape de votre parcours académique et de recherche.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <!-- 1 -->
+    <div class="service-card">
+      <span class="service-num">01</span>
+      <span class="service-icon">🎓</span>
+      <h3 class="service-title">Accompagnement académique</h3>
+      <ul class="service-items">
+        <li>Encadrement PFE / mémoire</li>
+        <li>Suivi de thèse</li>
+        <li>Aide à la problématique et méthodologie</li>
+      </ul>
+    </div>
+
+    <!-- 2 -->
+    <div class="service-card">
+      <span class="service-num">02</span>
+      <span class="service-icon">✍️</span>
+      <h3 class="service-title">Rédaction & révision</h3>
+      <ul class="service-items">
+        <li>Proofreading (anglais / français / arabe / russe)</li>
+        <li>Correction académique</li>
+        <li>Reformulation</li>
+        <li>Rédaction assistée</li>
+      </ul>
+    </div>
+
+    <!-- 3 -->
+    <div class="service-card">
+      <span class="service-num">03</span>
+      <span class="service-icon">🔬</span>
+      <h3 class="service-title">Recherche scientifique</h3>
+      <ul class="service-items">
+        <li>Rédaction d'articles scientifiques</li>
+        <li>Aide à la publication</li>
+        <li>Choix de journal (Q1, Q2, etc.)</li>
+        <li>Réponse aux reviewers</li>
+      </ul>
+    </div>
+
+    <!-- 4 -->
+    <div class="service-card">
+      <span class="service-num">04</span>
+      <span class="service-icon">📊</span>
+      <h3 class="service-title">Partie empirique</h3>
+      <ul class="service-items">
+        <li>Conception de questionnaire</li>
+        <li>Collecte de données</li>
+        <li>Analyse (SPSS, AMOS, etc.)</li>
+        <li>Interprétation des résultats</li>
+      </ul>
+    </div>
+
+    <!-- 5 -->
+    <div class="service-card">
+      <span class="service-num">05</span>
+      <span class="service-icon">🌐</span>
+      <h3 class="service-title">Traduction académique</h3>
+      <ul class="service-items">
+        <li>FR ↔ EN — traduction professionnelle</li>
+        <li>Traduction spécialisée : audit, management, informatique…</li>
+      </ul>
+    </div>
+
+    <!-- 6 -->
+    <div class="service-card">
+      <span class="service-num">06</span>
+      <span class="service-icon">🏫</span>
+      <h3 class="service-title">Formations & coaching</h3>
+      <ul class="service-items">
+        <li>Formation méthodologie de recherche</li>
+        <li>Formation rédaction scientifique</li>
+        <li>Coaching individuel (Zoom / présentiel)</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- EXPERTS -->
+<section id="experts">
+  <div class="section-header">
+    <div class="section-eyebrow">Notre équipe</div>
+    <h2 class="section-title">Nos Experts</h2>
+    <p class="section-desc">Des spécialistes chevronnés dans leurs domaines, dédiés à votre réussite académique.</p>
+  </div>
+
+  <div class="experts-grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); max-width: 860px;">
+
+    <div class="expert-card">
+      <div class="expert-avatar">AB</div>
+      <div class="expert-name">Abdelmounim Bouziane</div>
+      <div class="expert-role">Audit · Recherche Académique · Gouvernance</div>
+      <p class="expert-desc">Maître de conférences à la FLSH d'El Jadida (Université Chouaib Doukkali) et consultant spécialisé en audit interne, qualité de l'audit et audit IT. Auteur de plusieurs publications académiques et conférencier international — notamment à la HSS International Conference de Porto. Actif dans des réseaux professionnels liés à l'éthique, au leadership et à l'impact social.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.1rem;">
+        <a href="https://orcid.org/0000-0002-7135-9657" target="_blank" style="font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(201,168,76,0.35); padding-bottom:2px;">ORCID ↗</a>
+        <a href="https://www.researchgate.net/profile/Abdelmounim-Bouziane" target="_blank" style="font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(201,168,76,0.35); padding-bottom:2px;">ResearchGate ↗</a>
+        <a href="https://www.scopus.com/results/authorNamesList.uri?sort=count-f&src=al&sid=5a09f1e384cda35ca572fd41bc8b832a&sot=al&sdt=al&sl=49&s=AUTHLASTNAME%28Bouziane%29+AND+AUTHFIRST%28Abdelmounim%29&st1=Bouziane&st2=Abdelmounim&orcidId=&selectionPageSearch=anl&reselectAuthor=false&activeFlag=true&showDocument=false&resultsPerPage=20&offset=1&jtp=false&currentPage=1&previousSelectionCount=0&previousResultCount=0&authSubject=LFSC&authSubject=HLSC&authSubject=PHSC&authSubject=SOSC&exactAuthorSearch=false&showFullList=false&authorPreferredName=&origin=searchauthorfreelookup&affiliationId=&txGid=37045f14e8738d70698eff047cac9cf7" target="_blank" style="font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(201,168,76,0.35); padding-bottom:2px;">Scopus ↗</a>
+      </div>
+    </div>
+
+    <div class="expert-card">
+      <div class="expert-avatar">AJ</div>
+      <div class="expert-name">Abdelilah Jalal</div>
+      <div class="expert-role">Développeur Full-Stack · Architecte Logiciel</div>
+      <p class="expert-desc">Ingénieur logiciel avec plus de 3 ans d'expérience sur des applications d'entreprise. Expert Java / Spring Boot, React, Angular et architectures cloud-native. Couvre l'intégralité du cycle de développement — de la conception à la mise en production — avec une forte maîtrise des microservices, de l'intégration de systèmes legacy et de la modélisation de données.</p>
+      <div style="display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.1rem;">
+        <a href="https://github.com/s1syph" target="_blank" style="font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(201,168,76,0.35); padding-bottom:2px;">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/abdelilah-jalal-9a1905182/" target="_blank" style="font-size:0.78rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(201,168,76,0.35); padding-bottom:2px;">LinkedIn ↗</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="temoignages">
+  <div class="section-header">
+    <div class="section-eyebrow">Ils nous font confiance</div>
+    <h2 class="section-title">Témoignages</h2>
+    <p class="section-desc">Ce que disent nos étudiants, doctorants et chercheurs accompagnés.</p>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <span class="testimonial-quote">"</span>
+      <p class="testimonial-text">Grâce à l'équipe d'AcadémiaExpert, j'ai pu structurer ma thèse de manière cohérente et publier un article dans une revue Q2. Un accompagnement exceptionnel du début à la fin.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">R</div>
+        <div class="testimonial-info">
+          <div class="name">Rachida Oumari</div>
+          <div class="role">Doctorante en Sciences de Gestion</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <span class="testimonial-quote">"</span>
+      <p class="testimonial-text">Le coaching individuel m'a permis de maîtriser la méthodologie quantitative en quelques semaines. Mon jury a été impressionné par la rigueur de ma partie empirique.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">M</div>
+        <div class="testimonial-info">
+          <div class="name">Mohamed Alaoui</div>
+          <div class="role">Étudiant Master 2, Finance</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <span class="testimonial-quote">"</span>
+      <p class="testimonial-text">La traduction de mon article du français vers l'anglais était impeccable — vocabulaire technique, style académique irréprochable. Accepté dès le premier soumission.</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">N</div>
+        <div class="testimonial-info">
+          <div class="name">Nadia Berrada</div>
+          <div class="role">Maître de conférences, Droit</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrapper">
+    <div class="section-header">
+      <div class="section-eyebrow">Prenons contact</div>
+      <h2 class="section-title">Nous contacter</h2>
+      <p class="section-desc">Décrivez votre projet académique et nous vous répondrons sous 24h avec une proposition adaptée.</p>
+    </div>
+
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label for="nom">Nom complet</label>
+        <input type="text" id="nom" placeholder="Votre nom">
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="votre@email.com">
+      </div>
+      <div class="form-group">
+        <label for="service">Service souhaité</label>
+        <select id="service">
+          <option value="" disabled selected>Choisissez un service</option>
+          <option>Accompagnement académique (PFE / Thèse)</option>
+          <option>Rédaction & révision</option>
+          <option>Recherche scientifique & publication</option>
+          <option>Partie empirique & analyse</option>
+          <option>Traduction académique</option>
+          <option>Formation & coaching</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="niveau">Niveau d'études</label>
+        <select id="niveau">
+          <option value="" disabled selected>Votre niveau</option>
+          <option>Licence</option>
+          <option>Master</option>
+          <option>Doctorat</option>
+          <option>Chercheur / Enseignant</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label for="message">Votre message</label>
+        <textarea id="message" placeholder="Décrivez votre projet, vos délais, vos besoins spécifiques…"></textarea>
+      </div>
+      <div class="form-submit">
+        <button type="submit" class="btn-primary">Envoyer la demande</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2025 <strong>AcadémiaExpert</strong> — Accompagnement académique & scientifique de qualité</p>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type=submit]');
+    btn.textContent = 'Message envoyé ✓';
+    btn.style.background = '#4CAF50';
+    btn.style.color = 'white';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Envoyer la demande';
+      btn.style.background = '';
+      btn.style.color = '';
+      btn.disabled = false;
+    }, 3500);
+  }
+
+  // Scroll-reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .expert-card, .testimonial-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
